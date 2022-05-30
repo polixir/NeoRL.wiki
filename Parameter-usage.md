@@ -7,9 +7,9 @@ For `neorl.make()` func, the parameters are shown below:
 | param | type | description |
 | -------- | -------- | -------- |
 | `task` | str | The task name you want to create. A full list of tasks is [available here](https://github.com/polixir/NeoRL/wiki/Tasks) |
-| `reward_func` | func | A customized reward function, which must be provided if you want to calculate reward instead of using built-in reward of dataset |
+| `reward_func` | func | A customized reward function, which should be provided if you want to calculate reward instead of using built-in reward of dataset. |
 
-
+The following code segment shows the usage of `neorl` with a customized reward function.
 
 ### Example
 ```
@@ -46,8 +46,7 @@ def customized_reward_func(data):
 
     return reward
 
-env = neorl.make("ib", reward_func=customized_reward_func)
-train_data, _ = env.get_dataset(data_type="high", train_num=50, need_val=False, use_data_reward=False)
+env = neorl.make("ib", reward_func=customized_reward_func)  # create the industrial benchmark env
 ```
 
 ## Usage of `get_dataset()`
