@@ -1,5 +1,19 @@
 # Tasks
 
+
+The task property is listed below:
+
+| Task name      | Observation space shape | Action space shape | Have done | Max Timesteps | Create Task                        |
+| -------------- | ----------------------- | ------------------ | --------- | ------------- | ---------------------------------- |
+| HalfCheetah-v3 | 18                      | 6                  | False     | 1000          | env = neorl.make("HalfCheetah-v3") |
+| Walker2d-v3    | 18                      | 6                  | True      | 1000          | env = neorl.make("Walker2d-v3")    |
+| Hopper-v3      | 12                      | 3                  | True      | 1000          | env = neorl.make("Hopper-v3")      |
+| IB             | 180                     | 3                  | False     | 1000          | env = neorl.make("Ib")             |
+| FinRL          | 181                     | 30                 | False     | 2516          | env = neorl.make("Finance")        |
+| CL             | 74                      | 14                 | False     | 1000          | env = neorl.make("Citylearn")      |
+| SP             | 4                      | 2                 | False     | 50 / 30   | env = neorl.make("sp")      |
+
+## Task description
 ### Gym-MuJoCo
 
 The Gym-MuJoCo continuous control tasks are the standard testbeds for online reinforcement learning algorithms. They are challenging because of their high-dimensional states and action spaces, especially for offline reinforcement learning tasks, even if the physical engines are deterministic. We select three environments and construct the offline RL tasks, i.e., Halfcheetah-v3, Walker2d-v3, and Hopper-v3. The subtle difference is that we augment the observation space with one dimension to record the position. Because part of these three environments' reward function is the distance moved forward, adding the location information simplifies the reward calculation for the current step. We have also found the impact of this position information on training policy can be ignored.
@@ -30,15 +44,3 @@ We sample 10,000 users to make the offline training dataset, and another 1,000 u
 
 
 
-
-The task property is listed below:
-
-| Task name      | Observation space shape | Action space shape | Have done | Max Timesteps | Create Task                        |
-| -------------- | ----------------------- | ------------------ | --------- | ------------- | ---------------------------------- |
-| HalfCheetah-v3 | 18                      | 6                  | False     | 1000          | env = neorl.make("HalfCheetah-v3") |
-| Walker2d-v3    | 18                      | 6                  | True      | 1000          | env = neorl.make("Walker2d-v3")    |
-| Hopper-v3      | 12                      | 3                  | True      | 1000          | env = neorl.make("Hopper-v3")      |
-| IB             | 180                     | 3                  | False     | 1000          | env = neorl.make("Ib")             |
-| FinRL          | 181                     | 30                 | False     | 2516          | env = neorl.make("Finance")        |
-| CL             | 74                      | 14                 | False     | 1000          | env = neorl.make("Citylearn")      |
-| SP             | 4                      | 2                 | False     | 50 / 30   | env = neorl.make("sp")      |
