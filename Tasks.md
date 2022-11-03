@@ -45,7 +45,7 @@ We sample 10,000 users to make the offline training dataset, and another 1,000 u
 
 
 
-###WaterWorks (Release in 11/2022)
+### WaterWorks (Release in 11/2022)
 
 This model simulates a waterworks' pump control problem in a small city. The whole city contains 5 stations, 4 of which can be controlled by the policy. The action is to control the pressure of the stations, so that the pressure of the critical station (the 5-th dimension of the obs) is under control. The control policy should respond every 5 minutes and a trajectory lasts for 1 day (1440/5 - 1 = 287 time steps). This is a classical industrial control task.
 
