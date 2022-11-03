@@ -16,7 +16,7 @@ The FinRL environment provides a way to build a trading simulator that replicate
 
 The CityLearn environment is an OpenAI Gym-like environment that reshapes the aggregation curve of electricity demand by controlling energy storage in different types of buildings. High electricity demand raises the price of electricity and the overall cost of the distribution network. Flattening, smoothing, and narrowing the electricity demand curve help to reduce the operating and capital costs of generation, transmission, and distribution. The goal of optimization is to coordinate the control of domestic hot water and chilled water storage by the electricity consumers (i.e., buildings) to reshape the overall curve of electricity demand.
 
-### SalesPromotion
+### SalesPromotion (Release in 05/2022)
 
 **Disclaimer**: This environment is partly built on our real-world sales promotion projects. All the offline datasets have gone through the data masking process.
 
@@ -28,8 +28,17 @@ We sample 10,000 users to make the offline training dataset, and another 1,000 u
 
 
 
+###WaterWorks (Release in 11/2022)
+
+This model simulates a waterworks' pump control problem in a small city. The whole city contains 5 stations, 4 of which can be controlled by the policy. The action is to control the pressure of the stations, so that the pressure of the critical station (the 5-th dimension of the obs) is under control. The control policy should respond every 5 minutes and a trajectory lasts for 1 day (1440/5 - 1 = 287 time steps). This is a classical industrial control task.
+
+The designed state contains the water flows and pressure of multiple staions, and the external variables include temperature, day of the week, holiday or not, and the time embedding. The transition dynamics maps (obs, ex_var, action) to the next_obs, where the ex_var is from the static data. This transition model is trained from another batch of real-world data.
+
+Note that 1 trajectory corresponds to one day in the real world, so we only collect 1000 trajectories at most, which are about 2.7 years. More trajectories may have less practical value as the vicinity will change a lot over a long time.
 
 
+
+####Tasks
 
 The task property is listed below:
 
@@ -42,3 +51,4 @@ The task property is listed below:
 | FinRL          | 181                     | 30                 | False     | 2516          | env = neorl.make("Finance")        |
 | CL             | 74                      | 14                 | False     | 1000          | env = neorl.make("Citylearn")      |
 | SP             | 4                      | 2                 | False     | 50 / 30   | env = neorl.make("sp")      |
+| WW             | 14                      | 4                 | False     | 287   | env = neorl.make("ww")      |
