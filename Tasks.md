@@ -33,6 +33,10 @@ The FinRL environment provides a way to build a trading simulator that replicate
 
 The CityLearn environment is an OpenAI Gym-like environment that reshapes the aggregation curve of electricity demand by controlling energy storage in different types of buildings. High electricity demand raises the price of electricity and the overall cost of the distribution network. Flattening, smoothing, and narrowing the electricity demand curve help to reduce the operating and capital costs of generation, transmission, and distribution. The goal of optimization is to coordinate the control of domestic hot water and chilled water storage by the electricity consumers (i.e., buildings) to reshape the overall curve of electricity demand.
 
+**UPDATE (2022/12/29)**: We add a CityLearn-v1 environment where we clip the action to the range [-2/3,2/3] to alleviate the impact of out-of-range actions. However, we note that the action spaces in different cities vary, so we just use a looser upper bound [-2/3,2/3] to clip each dimension of the action. The policy used to collect CityLearn-v1 datasets is the deterministic version, and thus the policy performance will be slightly lower than CityLearn-v0 (we notice that when the action is beyond the given range, the environment can respond to these actions but will give higher rewards).
+
+
+
 ### SalesPromotion (Release in 05/2022)
 
 **Disclaimer**: This environment is partly built on our real-world sales promotion projects. All the offline datasets have gone through the data masking process.
